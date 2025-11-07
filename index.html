@@ -127,6 +127,26 @@
             font-size: 20px;
         }
         
+        .view-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        
         .slogan {
             text-align: center;
             margin-top: 20px;
@@ -182,6 +202,11 @@
         
         <div class="count">
             <h3>एकूण नोंदणी / Total Registrations: <span id="totalCount">Loading...</span></h3>
+            <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ47B3KwqEIOqPUPMz3VOvnkE2vPZnl398Carh4wY_IqBEJy9DsXZ7rjBULmPrWOVM5OD-4dhheP-gD/pubhtml" 
+               target="_blank" 
+               class="view-btn">
+                📋 नोंदणीकृत सहभागी पहा / View Registered Participants
+            </a>
         </div>
         
         <div class="slogan">
