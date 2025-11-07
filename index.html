@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आंदोलन नावनोंदणी | Movement Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .cause {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ff9933;
+            margin-bottom: 25px;
+            border-radius: 5px;
+        }
+        
+        .cause p {
+            color: #856404;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .count {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-radius: 8px;
+        }
+        
+        .count h3 {
+            color: #0066cc;
+            font-size: 20px;
+        }
+        
+        .slogan {
+            text-align: center;
+            margin-top: 20px;
+            color: #ff9933;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚩 आंदोलन नावनोंदणी 🚩</h1>
+            <p style="color: #666;">Movement Registration Form</p>
+        </div>
+        
+        <div class="cause">
+            <p><strong>उद्देश / Purpose:</strong></p>
+            <p>रस्त्याचे काम व अनियमित विज वितरण व्यवस्था व्यवस्थितपणे करण्यासाठी</p>
+            <p><em>To systematically address road work and irregular electricity distribution</em></p>
+        </div>
+        
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="name">पूर्ण नाव / Full Name <span style="color: red;">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="आपले पूर्ण नाव टाका">
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">मोबाइल नंबर / Mobile Number <span style="color: red;">*</span></label>
+                <input type="tel" id="mobile" name="mobile" required placeholder="10 अंकी मोबाइल नंबर" pattern="[0-9]{10}">
+            </div>
+            
+            <div class="form-group">
+                <label for="area">क्षेत्र / Area</label>
+                <input type="text" id="area" name="area" placeholder="तुमचा परिसर / वस्ती">
+            </div>
+            
+            <div class="form-group">
+                <label for="comments">टिप्पण्या / Comments (Optional)</label>
+                <textarea id="comments" name="comments" rows="3" placeholder="काही सांगायचे असल्यास येथे लिहा"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                नोंदणी करा / Register Now
+            </button>
+            
+            <div class="success-message" id="successMessage">
+                ✅ तुमची नोंदणी यशस्वीरित्या पूर्ण झाली आहे!<br>
+                Your registration has been recorded successfully!
+            </div>
+        </form>
+        
+        <div class="count">
+            <h3>एकूण नोंदणी / Total Registrations: <span id="totalCount">Loading...</span></h3>
+        </div>
+        
+        <div class="slogan">
+            🚩 जयश्री राम 🚩
+        </div>
+    </div>
+    
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdvMb2J0cmTauuiNXVrJO4F9Wit6JrfZglKvc6ATop7UAj3iYSTYj_vmSKatzPGnUD/exec'; // Replace with your Google Apps Script URL
+        
+        // Submit form
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'सबमिट करत आहे... / Submitting...';
+            
+            // Collect form data
+            const formData = new FormData(e.target);
+            const data = {
+                name: formData.get('name'),
+                mobile: formData.get('mobile'),
+                area: formData.get('area'),
+                comments: formData.get('comments'),
+                timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            };
+            
+            try {
+                // Send to Google Sheets
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    e.target.reset();
+                    
+                    // Update count
+                    fetchCount();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+            
+            // Re-enable button
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'नोंदणी करा / Register Now';
+        });
+        
+        // Fetch total count
+        async function fetchCount() {
+            try {
+                const response = await fetch(SCRIPT_URL + '?action=count');
+                const data = await response.json();
+                document.getElementById('totalCount').textContent = data.count || '0';
+            } catch (error) {
+                document.getElementById('totalCount').textContent = '—';
+            }
+        }
+        
+        // Load count on page load
+        fetchCount();
+    </script>
+</body>
+</html>
